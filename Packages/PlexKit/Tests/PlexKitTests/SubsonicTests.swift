@@ -78,4 +78,68 @@ struct SubsonicTests {
         #expect(!url.absoluteString.contains("secret"))
         #expect(url.absoluteString.contains("t=\(expected)"))
     }
+
+    @Test func signsWithAKeyAlone() throws {
+        let client = SubsonicClient(baseURL: URL(string: "https://music.example")!,
+                                    credentials: .init(user: "me", apiKey: "nds_0123456789abcdefghijkl"))
+        let url = try #require(client.url("ping"))
+        let names = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems).map(\.name)
+        // Navidrome answers error 43 to a key next to any of these.
+        #expect(Set(names).isDisjoint(with: ["u", "p", "t", "s", "jwt"]))
+        #expect(Set(names).isSuperset(of: ["apiKey", "v", "c", "f"]))
+    }
+
+    /// Sign-ins saved before keys existed still open.
+    @Test func readsCredentialsWithoutAKey() throws {
+        let old = #"{"user":"me","token":"abc","salt":"def"}"#
+        let credentials = try JSONDecoder().decode(SubsonicClient.Credentials.self, from: Data(old.utf8))
+        #expect(credentials.apiKey == nil)
+        #expect(credentials.token == "abc")
+        let key = SubsonicClient.Credentials(user: "me", apiKey: "nds_x")
+        #expect(try JSONDecoder().decode(SubsonicClient.Credentials.self, from: JSONEncoder().encode(key)) == key)
+    }
+
+    // MARK: Navidrome's web page
+
+    /// As Go's html/template writes it: the JSON as a string, its quotes and angle brackets escaped.
+    static func page(_ config: String) -> String {
+        let escaped = config.replacingOccurrences(of: "\"", with: "\\u0022").replacingOccurrences(of: "<", with: "\\u003c")
+        return "<html><script>\n window.__APP_CONFIG__ = \"\(escaped)\"\n</script><script>window.__SHARE_INFO__ = \"\"</script></html>"
+    }
+
+    @Test func findsTheSignOnButtons() throws {
+        let page = Self.page("""
+        {"version":"0.66.0","welcomeMessage":"<b>Ciao</b>","hidePasswordLogin":true,"pluginLogins":[
+        {"label":"Sign in with Keycloak","url":"https://music.example/auth/plugin/oidc-login/keycloak/login"},
+        {"label":"No","url":"javascript:alert(1)"}]}
+        """.replacingOccurrences(of: "\n", with: ""))
+        let options = try #require(NavidromeWeb.loginOptions(inPage: page))
+        #expect(options.hidesPassword)
+        #expect(options.buttons.map(\.label) == ["Sign in with Keycloak"])
+        // Before 0.66, and pages of something else.
+        #expect(NavidromeWeb.loginOptions(inPage: Self.page(#"{"version":"0.64.2"}"#))?.buttons.isEmpty == true)
+        #expect(NavidromeWeb.loginOptions(inPage: "<html>Jellyfin</html>") == nil)
+    }
+
+    @Test func makesKeysNavidromeTakes() throws {
+        let key = NavidromeWeb.newKey()
+        #expect(key.wholeMatch(of: /nds_[0-9A-Za-z]{22}/) != nil)
+        #expect(key != NavidromeWeb.newKey())
+    }
+
+    @Test func fillsInThePlayerForm() throws {
+        let url = try NavidromeWeb(baseURL: URL(string: "https://example.com/music")!)
+            .playerForm(key: "nds_0123456789abcdefghijkl")
+        // Only the page itself is asked of the server.
+        let parts = url.absoluteString.split(separator: "#")
+        #expect(parts.count == 2)
+        #expect(parts[0] == "https://example.com/music/app/")
+        let form = try #require(URLComponents(string: String(parts[1])))
+        #expect(form.path == "/player/create")
+        let source = try #require(form.queryItems?.first { $0.name == "source" }?.value)
+        let player = try #require(JSONSerialization.jsonObject(with: Data(source.utf8)) as? NSDictionary)
+        #expect(player == ["client": "Orfea", "apiKey": "nds_0123456789abcdefghijkl", "scrobbleEnabled": true] as NSDictionary)
+        // Navidrome keeps Save off in a form with nothing left to type.
+        #expect(player["name"] == nil)
+    }
 }

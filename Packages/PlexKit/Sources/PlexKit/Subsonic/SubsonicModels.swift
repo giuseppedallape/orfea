@@ -36,6 +36,7 @@ public struct SubsonicResponse: Decodable, Sendable {
         }
         let structuredLyrics: [Structured]?
     }
+    struct TokenInfo: Decodable, Sendable { let username: String }
     struct ArtistInfo: Decodable, Sendable { let biography: String? }
     struct PlainLyrics: Decodable, Sendable { let value: String? }
     struct TranscodeDecision: Decodable, Sendable {
@@ -63,6 +64,7 @@ public struct SubsonicResponse: Decodable, Sendable {
     let lyrics: PlainLyrics?
     let artistInfo2: ArtistInfo?
     let transcodeDecision: TranscodeDecision?
+    let tokenInfo: TokenInfo?
 }
 
 /// What the app plays, as OpenSubsonic's "transcoding" extension wants it told.

@@ -5,12 +5,15 @@ import Foundation
 /// when the server has them.
 ///
 /// Signs every request with a salted token, `md5(password + salt)`: the password itself
-/// is never kept, only the token and its salt.
+/// is never kept, only the token and its salt. Or with an API key, on servers that make them
+/// (OpenSubsonic; Navidrome since 0.65).
 public struct SubsonicClient: Sendable {
     public struct Credentials: Codable, Sendable, Hashable {
         public let user: String
         public let token: String
         public let salt: String
+        /// In place of the token. Absent in sign-ins saved before keys.
+        public let apiKey: String?
 
         /// Hashes the password at once; only the result is kept.
         public init(user: String, password: String) {
@@ -19,6 +22,14 @@ public struct SubsonicClient: Sendable {
             self.user = user
             self.salt = salt
             self.token = digest.map { String(format: "%02x", $0) }.joined()
+            self.apiKey = nil
+        }
+
+        public init(user: String, apiKey: String) {
+            self.user = user
+            self.token = ""
+            self.salt = ""
+            self.apiKey = apiKey
         }
     }
 
@@ -33,10 +44,17 @@ public struct SubsonicClient: Sendable {
     }
 
     var authQuery: [URLQueryItem] {
-        [
-            URLQueryItem(name: "u", value: credentials.user),
-            URLQueryItem(name: "t", value: credentials.token),
-            URLQueryItem(name: "s", value: credentials.salt),
+        // A key goes alone: servers refuse it next to a name or a token.
+        let identity = if let key = credentials.apiKey {
+            [URLQueryItem(name: "apiKey", value: key)]
+        } else {
+            [
+                URLQueryItem(name: "u", value: credentials.user),
+                URLQueryItem(name: "t", value: credentials.token),
+                URLQueryItem(name: "s", value: credentials.salt),
+            ]
+        }
+        return identity + [
             URLQueryItem(name: "v", value: "1.16.1"),
             URLQueryItem(name: "c", value: "Orfea"),
             URLQueryItem(name: "f", value: "json"),
@@ -97,16 +115,33 @@ public struct SubsonicClient: Sendable {
     public func ping() async throws -> SubsonicResponse {
         try await call("ping", timeout: 10)
     }
+
+    /// Whose key `apiKey` is, ready to sign with. Throws `keysNotSupported` when the server has none.
+    public static func credentials(apiKey: String, at baseURL: URL, session: URLSession = .shared) async throws -> Credentials {
+        let client = SubsonicClient(baseURL: baseURL, credentials: Credentials(user: "", apiKey: apiKey), session: session)
+        do {
+            guard let user = try await client.call("tokenInfo", timeout: 10).tokenInfo?.username else {
+                throw SubsonicError.keysNotSupported
+            }
+            return Credentials(user: user, apiKey: apiKey)
+        } catch SubsonicError.server {
+            // An older one misses the name it always wants.
+            throw SubsonicError.keysNotSupported
+        }
+    }
 }
 
 public enum SubsonicError: Error, Sendable, Equatable, LocalizedError {
     case notFound
     case server(String)
+    /// Signs in with names and passwords only.
+    case keysNotSupported
 
     public var errorDescription: String? {
         switch self {
         case .notFound: String(localized: "Not found.")
         case .server(let message): message
+        case .keysNotSupported: String(localized: "This server doesn't take API keys.")
         }
     }
 }

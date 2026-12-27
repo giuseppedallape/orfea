@@ -235,6 +235,7 @@ Xcode then lists every string left to translate.
 - [x] iPhone player in landscape, and a Library page in three layouts
 - [x] Waveform seek bar and volume normalization on every server
 - [x] Search with filters and recent searches, on every server
+- [x] Navidrome 0.66: single sign-on (OpenID Connect) and API keys
 - [x] Personalization: themes, player looks, a Home made of components, library layouts
 - [x] Widgets, Control Center controls, App Intents, playing by name with Siri
 - [x] **Multi-server:** Jellyfin and Navidrome/Subsonic, an onboarding that lets you choose, quick switching, data kept apart per server
@@ -265,7 +266,9 @@ Xcode then lists every string left to translate.
    Run **Orfea Watch App** for the Watch: Xcode needs the matching watchOS platform installed.
 
 Then sign in to your server. Plex opens plex.tv to approve the app. For Jellyfin, enter its
-address and use Quick Connect. For Navidrome, enter its address, user and password.
+address and use Quick Connect. For Navidrome, enter its address, then your
+user and password, an API key (0.65 or later), or the single sign-on the server offers (0.66 with the
+[OIDC plugin](https://github.com/navidrome/oidc-plugin)).
 
 **Tests**
 
@@ -313,7 +316,8 @@ explains the design.
 - **Passwords are never stored.**
   - Plex sign-in happens on plex.tv.
   - Jellyfin keeps an access token.
-  - Subsonic keeps only a salted token made from the password.
+  - Subsonic keeps only a salted token made from the password, or an API key that you can revoke on the server.
+  - Single sign-on happens in the browser's private window, where passkeys work too. Orfea never sees it, and keeps only an API key of its own.
 - Tokens live in the **Keychain**. The Watch gets tokens from the iPhone, never a password.
 
 ## Acknowledgements
