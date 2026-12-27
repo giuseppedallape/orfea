@@ -14,6 +14,7 @@ made in the spirit of Apple Music for iPhone, iPad, Mac and Apple Watch.
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI%20·%20Liquid%20Glass-0A84FF)
 ![Languages](https://img.shields.io/badge/languages-14-lightgrey)
 ![Servers](https://img.shields.io/badge/servers-Plex%20·%20Jellyfin%20·%20Navidrome-E5A00D)
+[![License](https://img.shields.io/badge/license-GPLv3-blue)](LICENSE)
 
 </div>
 
@@ -319,6 +320,16 @@ explains the design.
   - Subsonic keeps only a salted token made from the password, or an API key that you can revoke on the server.
   - Single sign-on happens in the browser's private window, where passkeys work too. Orfea never sees it, and keeps only an API key of its own.
 - Tokens live in the **Keychain**. The Watch gets tokens from the iPhone, never a password.
+
+## License
+
+Copyright © 2026 Giuseppe Dallapé
+
+Orfea is free software, under the [GNU General Public License, version 3](LICENSE): you can use,
+study, change and share it. If you distribute it, changed or not, you have to do so under the
+same license and make the source available. It comes with no warranty.
+
+Album art, artist photos and other companies' names and logos aren't covered: they belong to their owners.
 
 ## Acknowledgements
 

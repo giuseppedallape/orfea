@@ -37,6 +37,7 @@ I nomi tra virgolette o in **grassetto inglese** sono quelli che si leggono nell
 - **Dispositivi:** iPhone, iPad, Mac e Apple Watch, tutti con sistema 26 o successivo.
 - **Per chi:** chi ha rippato, etichettato e ordinato la sua musica per anni e vuole ascoltarla con un'app all'altezza.
 - **Tecnica:** Swift 6 e SwiftUI, aspetto Liquid Glass, motore audio proprio.
+- **Open source:** software libero con licenza GNU GPLv3, codice su [GitHub](https://github.com/giuseppedallape/orfea).
 - **Frase usata finora:** "Your music, from your own server, on all your Apple devices."
 
 Orfea non contiene e non vende musica: suona quella che la persona ha già sul suo server.
@@ -376,7 +377,6 @@ Il sito non deve promettere queste cose:
 - **Una libreria unica da più server:** i server si usano uno alla volta.
 - **Radio, mix automatici, scrobbling a Last.fm dall'app:** non ci sono (Navidrome può farlo da sé).
 - **Android, Windows, web, Apple TV, Vision Pro:** non ci sono.
-- **Open source:** il codice su GitHub è visibile, ma il progetto non ha ancora una licenza.
 - **Recensioni, numeri di utenti o premi:** non ce ne sono, quindi non vanno inventati.
 
 Marchi e immagini:
