@@ -1,6 +1,8 @@
 import SwiftUI
 import PlexKit
 
+// Also in the Watch app (see the target's membership exceptions).
+
 /// What to look for.
 enum SearchKind: String, CaseIterable, Identifiable {
     case all, artist, album, track, playlist

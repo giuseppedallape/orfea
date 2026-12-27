@@ -4,55 +4,98 @@ import PlexKit
 /// Search the library: type with Scribble, the keyboard or dictation.
 struct WatchSearchView: View {
     @Environment(WatchModel.self) private var model
+
+    var body: some View {
+        if let server = model.server {
+            WatchSearchPage(serverID: server.id)
+                .id(server.id)
+        }
+    }
+}
+
+private struct WatchSearchPage: View {
+    @Environment(WatchModel.self) private var model
     @Environment(PlayerController.self) private var player
 
     @State private var query = ""
-    @State private var hubs: [PlexHub]?
-    @State private var isSearching = false
+    @State private var search = LibrarySearch()
+    @State private var recents: RecentSearches
+
+    init(serverID: String) {
+        _recents = State(initialValue: RecentSearches(serverID: serverID))
+    }
 
     var body: some View {
         List {
-            if let hubs {
-                ForEach(hubs) { hub in
-                    Section(Self.title(of: hub)) {
-                        ForEach(hub.metadata.prefix(6)) { item in
-                            row(item, in: hub)
+            // A row of its own: `searchable` leaves an empty page without a field.
+            TextField("Artists, Albums, Songs", text: $query)
+                .submitLabel(.search)
+                .onSubmit { recents.add(query) }
+
+            if query.isEmpty {
+                recentSearches
+            } else {
+                ForEach(search.results) { results in
+                    Section(results.kind.title) {
+                        ForEach(results.items.prefix(6)) { item in
+                            row(item)
                         }
                     }
                 }
-            } else if isSearching {
-                ProgressView()
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-            }
-        }
-        .overlay {
-            if hubs?.isEmpty == true {
-                ContentUnavailableView.search(text: query)
+                status
             }
         }
         .navigationTitle("Search")
-        .searchable(text: $query, prompt: Text("Artists, Albums, Songs"))
-        .task(id: query) {
-            let text = query.trimmingCharacters(in: .whitespaces)
-            guard !text.isEmpty, let server = model.server else {
-                hubs = nil
-                return
-            }
-            // Wait for a pause in the typing.
-            try? await Task.sleep(for: .milliseconds(300))
-            guard !Task.isCancelled else { return }
-            isSearching = true
-            defer { isSearching = false }
-            guard let found = try? await server.search(text, limit: 10), !Task.isCancelled else { return }
-            hubs = found.filter { !$0.metadata.isEmpty && Self.kinds.contains($0.metadata.first?.kind) }
+        .task(id: search.request(query)) {
+            guard let server = model.server else { return }
+            await search.run(search.request(query), server: server, recents: recents)
         }
     }
 
-    private static let kinds: Set<PlexMetadataKind?> = [.artist, .album, .track, .playlist]
+    @ViewBuilder
+    private var recentSearches: some View {
+        if !recents.items.isEmpty {
+            Section("Recent Searches") {
+                ForEach(recents.items, id: \.self) { text in
+                    Button { query = text } label: {
+                        Label(text, systemImage: "clock.arrow.circlepath").lineLimit(2)
+                    }
+                }
+                .onDelete { offsets in
+                    for text in offsets.map({ recents.items[$0] }) { recents.remove(text) }
+                }
+            }
+            Button("Clear Recent Searches", role: .destructive) { recents.clear() }
+        }
+    }
+
+    /// Rows, not a page over the list: the field stays in reach.
+    @ViewBuilder
+    private var status: some View {
+        if search.hasFailed {
+            VStack(spacing: 4) {
+                Image(systemName: "wifi.exclamationmark")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+                Text("Couldn't Search")
+                    .font(.headline)
+                Text("Your server didn't answer. Check your connection and try again.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            Button("Retry") { search.retry() }
+        } else if search.results.isEmpty {
+            SearchStatus(search: search, query: query)
+                .frame(maxWidth: .infinity)
+                .listRowBackground(Color.clear)
+        }
+    }
 
     @ViewBuilder
-    private func row(_ item: PlexMetadata, in hub: PlexHub) -> some View {
+    private func row(_ item: PlexMetadata) -> some View {
         switch item.kind {
         case .artist:
             NavigationLink {
@@ -73,15 +116,6 @@ struct WatchSearchView: View {
             } label: {
                 WatchItemRow(item: item)
             }
-        }
-    }
-
-    private static func title(of hub: PlexHub) -> LocalizedStringKey {
-        switch hub.metadata.first?.kind {
-        case .artist: "Artists"
-        case .album: "Albums"
-        case .playlist: "Playlists"
-        default: "Songs"
         }
     }
 }

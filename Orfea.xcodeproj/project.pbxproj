@@ -89,9 +89,22 @@
 		A1000000000000000000F005 /* OrfeaDemo.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OrfeaDemo.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A1000000000000000000C101 /* Exceptions for "Orfea" folder in "Orfea Watch App" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Features/Search/LibrarySearch.swift,
+			);
+			target = A10000000000000000001002 /* Orfea Watch App */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A1000000000000000000C001 /* Orfea */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A1000000000000000000C101 /* Exceptions for "Orfea" folder in "Orfea Watch App" target */,
+			);
 			path = Orfea;
 			sourceTree = "<group>";
 		};

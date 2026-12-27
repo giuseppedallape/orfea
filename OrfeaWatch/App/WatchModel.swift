@@ -189,6 +189,7 @@ final class WatchModel {
         keychain.set(nil, for: Keys.connection)
         keychain.set(nil, for: Keys.session)
         ListCache.removeAll()
+        RecentSearches.clearAll()
         ArtworkCache.shared.removeAll()
         server = nil
         phase = .needsAccount
