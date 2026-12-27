@@ -383,7 +383,7 @@ Marchi e immagini:
 
 - Orfea è un progetto indipendente, **non affiliato ad Apple, Plex Inc., Jellyfin o Navidrome**: metterlo nel piè di pagina.
 - "UltraBlur" è un nome reso noto da Plexamp e "Cover Flow" da Apple: meglio non usarli nei titoli del sito.
-- Gli screenshot mostrano **copertine e foto di artisti vere**, che appartengono ai rispettivi proprietari. Per il sito pubblico conviene valutare immagini con musica a licenza libera.
+- Le copertine e le foto degli artisti appartengono ai rispettivi proprietari: per le schermate del sito conviene usare musica a licenza libera.
 
 ## Da decidere
 
@@ -393,6 +393,7 @@ Informazioni che mancano e che servono al sito. Chiederle a Giuseppe, senza inve
 - Pulsante principale: lista d'attesa, "Presto su TestFlight" o link a GitHub?
 - Prezzo: gratis, a pagamento, acquisto unico?
 - Data di uscita.
+- Quali schermate e video mostrare.
 - Dominio e contatto per l'assistenza.
 - Pagina della privacy, che servirà anche per l'App Store.
 
@@ -402,24 +403,6 @@ Informazioni che mancano e che servono al sito. Chiederle a Giuseppe, senza inve
 
 **Stile:** vicino ad Apple Music, molto spazio, copertine protagoniste, vetro traslucido, colori presi dalle copertine.
 
-**Icona:** il vettoriale è in `Orfea/Resources/AppIcon.icon/Assets/SVG Image.svg`. `Docs/Images/icon.png` è solo 152 × 152.
+**Icona:** il vettoriale è in `Orfea/Resources/AppIcon.icon/Assets/SVG Image.svg`.
 
-**Screenshot**, in `Docs/Images/`:
-
-| File | Contenuto | Pixel |
-|---|---|---|
-| `iphone-home.jpg` | Home | 554 × 1200 |
-| `iphone-album.jpg` | Pagina di un album | 554 × 1200 |
-| `iphone-albums.jpg` | Album a griglia | 554 × 1200 |
-| `iphone-artist.jpg` | Pagina di un artista | 554 × 1200 |
-| `iphone-player.jpg` | Player | 554 × 1200 |
-| `iphone-signal.jpg` | Signal Path | 554 × 1200 |
-| `iphone-studio.jpg` | Wallpaper Studio | 554 × 1200 |
-| `iphone-themes.jpg` | Temi del player | 554 × 1200 |
-| `ipad-home.jpg`, `ipad-album.jpg`, `ipad-player.jpg` | iPad | 1600 × 1167 |
-| `mac-album.png`, `mac-player.png` | Mac | 1180 × 780 |
-| `watch-home.png`, `watch-player.png` | Apple Watch | 368 × 448 |
-
-Bastano per una prima versione. Per schermi Retina a tutta larghezza vanno rifatti più grandi. Mancano immagini di equalizzatore, testi, widget, player in orizzontale e "Optimized".
-
-**Video:** `scripts/record-demo.sh` registra sei clip dal simulatore (Home e album, player, Signal Path, temi, Wallpaper Studio, server e offline). Le mette in `demo-clips/`, con una versione a piena risoluzione per il sito in `demo-clips/full-size/`. Al momento la cartella non c'è: le clip vanno registrate.
+**Screenshot e video:** da scegliere insieme a Giuseppe. Non usare quelli del repository: nel sito lasciare dei segnaposto e chiedere quali schermate servono.
