@@ -13,6 +13,8 @@ struct MacNowPlayingView: View {
 
     @State private var palette: ArtworkPalette?
     @State private var quality: AudioQuality?
+    /// The song's loudness, for the waveform seek bar.
+    @State private var levels: [Float]?
     @State private var panel = MacSidePanel.Content.lyrics
     /// Too narrow for the panel beside the cover (an iPad mini upright): it takes the
     /// cover's place on request.
@@ -68,7 +70,9 @@ struct MacNowPlayingView: View {
                 }
         )
         #endif
+        .fontDesign(settings.look.typeface.design)
         .environment(\.colorScheme, .dark)
+        .loadsWaveform($levels)
         .task(id: player.current?.ratingKey) {
             guard let track = player.current else { return }
             palette = PaletteCache.shared.immediate(track.artworkPath)
@@ -141,20 +145,14 @@ struct MacNowPlayingView: View {
                 .animation(.spring(duration: 0.5, bounce: 0.3), value: player.isPlaying)
                 .id(track.ratingKey)
                 .transition(.opacity)
+                // Narrower than the column in a low window: over the titles, wherever they are.
+                .frame(maxWidth: .infinity, alignment: settings.look.titleAlignment == .center ? .center : .leading)
                 .padding(.bottom, 28)
 
-            Text(track.title)
-                .font(.title2.bold())
-                .lineLimit(2)
-            Text([track.artistName, track.parentTitle].compactMap(\.self).joined(separator: " — "))
-                .font(.title3)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+            titles(track)
                 .padding(.bottom, 18)
 
-            PlaybackScrubber(elapsed: player.elapsed, duration: player.duration) { [badge] in
-                badge
-            } onSeek: { player.seek(to: $0) }
+            scrubber
             .padding(.bottom, 14)
 
             transport
@@ -169,6 +167,27 @@ struct MacNowPlayingView: View {
             #endif
         }
         .animation(.smooth, value: track.ratingKey)
+    }
+
+    private func titles(_ track: PlexMetadata) -> some View {
+        let isCentered = settings.look.titleAlignment == .center
+        return VStack(alignment: isCentered ? .center : .leading, spacing: 0) {
+            Text(track.title)
+                .font(.title2.bold())
+                .lineLimit(2)
+            Text([track.artistName, track.parentTitle].compactMap(\.self).joined(separator: " — "))
+                .font(.title3)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .multilineTextAlignment(isCentered ? .center : .leading)
+        .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
+    }
+
+    private var scrubber: some View {
+        PlaybackScrubber(elapsed: player.elapsed, duration: player.duration, style: settings.look.seekBar, levels: levels) { [badge] in
+            badge
+        } onSeek: { player.seek(to: $0) }
     }
 
     private var badge: PlayingQualityBadge {
@@ -196,9 +215,7 @@ struct MacNowPlayingView: View {
                 .accessibilityAddTraits(.isButton)
                 .accessibilityHint(Text("Shows the cover"))
                 sidePanel(showsPicker: false)
-                PlaybackScrubber(elapsed: player.elapsed, duration: player.duration) { [badge] in
-                    badge
-                } onSeek: { player.seek(to: $0) }
+                scrubber
                 transport
             } else {
                 playerColumn(track)
@@ -244,17 +261,17 @@ struct MacNowPlayingView: View {
             .accessibilityLabel(Text("Shuffle"))
             Spacer()
             Button { player.previous() } label: {
-                Image(systemName: "backward.fill").font(.system(size: 26))
+                skipSymbol("backward.fill")
             }
             .accessibilityLabel(Text("Previous"))
             Spacer()
             Button { player.togglePlayPause() } label: {
-                PlayPauseGlyph(size: 38)
+                playPauseLabel
             }
             .accessibilityLabel(player.isPlaying ? Text("Pause") : Text("Play"))
             Spacer()
             Button { player.next() } label: {
-                Image(systemName: "forward.fill").font(.system(size: 26))
+                skipSymbol("forward.fill")
             }
             .disabled(!player.hasNext)
             .accessibilityLabel(Text("Next"))
@@ -268,6 +285,40 @@ struct MacNowPlayingView: View {
         .font(.system(size: 17, weight: .semibold))
         .buttonStyle(.plain)
         .padding(.horizontal, 4)
+    }
+
+    /// Previous and next in the chosen style.
+    @ViewBuilder
+    private func skipSymbol(_ name: String) -> some View {
+        let symbol = Image(systemName: name)
+        switch settings.look.controls {
+        case .classic:
+            symbol.font(.system(size: 26))
+        case .glass:
+            symbol
+                .font(.system(size: 20))
+                .frame(width: 52, height: 52)
+                .contentShape(.circle)
+                .glassEffect(.regular.interactive(), in: .circle)
+        case .minimal:
+            symbol.font(.system(size: 19, weight: .light))
+        }
+    }
+
+    @ViewBuilder
+    private var playPauseLabel: some View {
+        switch settings.look.controls {
+        case .classic:
+            PlayPauseGlyph(size: 38)
+        case .glass:
+            PlayPauseGlyph(size: 30)
+                .foregroundStyle((palette ?? .neutral).playerColor)
+                .frame(width: 68, height: 68)
+                .background(Circle().fill(.primary))
+                .contentShape(.circle)
+        case .minimal:
+            PlayPauseGlyph(size: 28)
+        }
     }
 
     private var sidePanel: some View { sidePanel(showsPicker: true) }

@@ -134,6 +134,45 @@ private func relativeDrag(width: CGFloat, value: Double, dragValue: Binding<Doub
 
 // MARK: Levels
 
+extension View {
+    /// Keeps `levels` the current song's waveform while that's the seek bar's style.
+    func loadsWaveform(_ levels: Binding<[Float]?>) -> some View { modifier(WaveformLoader(levels: levels)) }
+}
+
+private struct WaveformLoader: ViewModifier {
+    @Environment(PlayerModel.self) private var player
+    @Environment(Library.self) private var library: Library?
+    @Environment(AppSettings.self) private var settings
+    @Environment(NetworkMonitor.self) private var network: NetworkMonitor?
+    @Binding var levels: [Float]?
+
+    /// Loads again when the song changes or the style is switched on.
+    private struct Request: Equatable {
+        let track: String?
+        let next: String?
+        let wanted: Bool
+        let mayStream: Bool
+    }
+
+    func body(content: Content) -> some View {
+        let wanted = settings.look.seekBar == .waveform, mayStream = network?.isExpensive == false
+        content.task(id: Request(track: player.current?.ratingKey, next: player.nextTrack?.ratingKey, wanted: wanted, mayStream: mayStream)) {
+            guard wanted, let track = player.current else { return }
+            let cache = WaveformCache.shared, next = player.nextTrack
+            levels = cache.cached(track, library: library)
+            if levels == nil {
+                let loaded = await cache.levels(for: track, library: library, player: player, mayStream: mayStream)
+                guard !Task.isCancelled, track.ratingKey == player.current?.ratingKey else { return }
+                withAnimation { levels = loaded }
+            }
+            // The next one while this plays, so it's there from its first second.
+            if let next, !Task.isCancelled {
+                _ = await cache.levels(for: next, library: library, player: player, mayStream: mayStream)
+            }
+        }
+    }
+}
+
 /// Each song's waveform: from the server's loudness analysis, or else from listening to it.
 @MainActor
 final class WaveformCache {

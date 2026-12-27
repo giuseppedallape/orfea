@@ -111,7 +111,7 @@ apart for each server.
 - A player with Apple Music's proportions that **zooms out of the mini player**. Pull it down by the cover to close it.
 - **Landscape on iPhone**, if you want it: only the player turns, the rest of the app stays upright.
 - **Synced lyrics** that follow the song and scroll on their own, with **on-device translation** through Apple's Translation framework. Lyrics are saved once loaded, so they're there next time even offline. Artist bios can be translated too.
-- A **waveform seek bar** drawn from the track's real loudness, on iPhone and iPad, and live **visualizers**. Where the server has no analysis, Orfea listens to the song once over Wi-Fi, in a few seconds, and remembers it.
+- A **waveform seek bar** drawn from the track's real loudness, and live **visualizers**. Where the server has no analysis, Orfea listens to the song once over Wi-Fi, in a few seconds, and remembers it.
 - **Up Next** with drag to reorder, shuffle and repeat. Tap the title or the artist to go to the album or the artist.
 
 ### 🏠 Home and library
