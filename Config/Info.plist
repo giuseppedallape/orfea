@@ -14,7 +14,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Orfea connects to your Plex Media Server on your local network.</string>
+	<string>Orfea connects to your music server on your local network.</string>
 	<key>NSSiriUsageDescription</key>
 	<string>Siri plays the albums, songs, artists and playlists you ask for in Orfea.</string>
 	<key>INIntentsSupported</key>

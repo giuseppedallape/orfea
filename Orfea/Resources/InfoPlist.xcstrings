@@ -32,85 +32,85 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea connects to your Plex Media Server on your local network."
+            "value" : "Orfea connects to your music server on your local network."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea si collega al tuo Plex Media Server sulla rete locale."
+            "value" : "Orfea si collega al tuo server musicale sulla rete locale."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea se conecta a tu Plex Media Server en la red local."
+            "value" : "Orfea se conecta a tu servidor de música en la red local."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea se connecte à votre Plex Media Server sur le réseau local."
+            "value" : "Orfea se connecte à votre serveur de musique sur le réseau local."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea verbindet sich im lokalen Netzwerk mit deinem Plex Media Server."
+            "value" : "Orfea verbindet sich im lokalen Netzwerk mit deinem Musikserver."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Orfea se conecta ao seu Plex Media Server na rede local."
+            "value" : "O Orfea se conecta ao seu servidor de música na rede local."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea maakt via je lokale netwerk verbinding met je Plex Media Server."
+            "value" : "Orfea maakt via je lokale netwerk verbinding met je muziekserver."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfeaは、ローカルネットワーク上のPlex Media Serverに接続します。"
+            "value" : "Orfeaは、ローカルネットワーク上のあなたの音楽サーバに接続します。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea 会通过本地网络连接到你的 Plex Media Server。"
+            "value" : "Orfea 会通过本地网络连接到你的音乐服务器。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea łączy się z Twoim Plex Media Server w sieci lokalnej."
+            "value" : "Orfea łączy się z Twoim serwerem muzycznym w sieci lokalnej."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea подключается к вашему Plex Media Server в локальной сети."
+            "value" : "Orfea подключается к вашему музыкальному серверу в локальной сети."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea는 로컬 네트워크의 Plex Media Server에 연결합니다."
+            "value" : "Orfea는 로컬 네트워크에 있는 음악 서버에 연결합니다."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea ansluter till din Plex Media Server i det lokala nätverket."
+            "value" : "Orfea ansluter till din musikserver i det lokala nätverket."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Orfea, yerel ağınızdaki Plex Media Server’a bağlanır."
+            "value" : "Orfea, yerel ağınızdaki müzik sunucunuza bağlanır."
           }
         }
       }
