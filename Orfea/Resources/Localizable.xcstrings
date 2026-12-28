@@ -18311,7 +18311,7 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB-audio: de hardware volgt de samplefrequentie van het nummer als die dat ondersteunt."
+            "value" : "USB-audio: de hardware volgt zo mogelijk de frequentie van het nummer."
           }
         },
         "ja" : {
@@ -18329,13 +18329,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Audio USB: sprzęt dostosowuje się do częstotliwości próbkowania utworu, jeśli to obsługuje."
+            "value" : "Audio USB: sprzęt przyjmuje częstotliwość utworu, jeśli ją obsługuje."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "USB-аудио: оборудование следует частоте дискретизации песни, если поддерживает её."
+            "value" : "USB-аудио: оборудование следует частоте песни, если поддерживает её."
           }
         },
         "ko" : {
@@ -30793,7 +30793,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lata %@"
+            "value" : "Lata %@."
           }
         },
         "ru" : {

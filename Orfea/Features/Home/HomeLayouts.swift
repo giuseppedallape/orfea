@@ -139,7 +139,12 @@ extension HomeComponent {
 
     /// "The ’80s", "The 2000s".
     static func decadeName(_ year: Int) -> Text {
-        let short = year < 2000 ? "’" + String(format: "%02d", year % 100) : String(year)
+        let language = Bundle.main.preferredLocalizations.first ?? "en"
+        // Most languages write the two figures alone: "Die 80er", "Années 80".
+        let mark = ["en", "it", "nl"].contains(language) ? "’" : ""
+        let short = year < 2000 ? mark + String(format: "%02d", year % 100) : String(year)
+        // The Turkish ending follows the vowels of the number as it's read: 80’ler, 90’lar.
+        if language == "tr" { return Text(verbatim: short + ([20, 50, 70, 80, 0].contains(year % 100) ? "’ler" : "’lar")) }
         return Text("The \(short)s")
     }
 }
