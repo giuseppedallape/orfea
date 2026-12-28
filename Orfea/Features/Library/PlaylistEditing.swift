@@ -104,21 +104,22 @@ final class PlaylistEditor {
 }
 
 extension View {
-    /// Gives the views inside a `PlaylistEditor`, and asks what it asks.
+    /// Gives the views inside a `PlaylistEditor`, and asks what it asks. Without a library
+    /// (the player offline, or its preview in Personalization) there's none to give.
     func playlistEditing() -> some View {
         modifier(PlaylistEditingHost())
     }
 }
 
 private struct PlaylistEditingHost: ViewModifier {
-    @Environment(Library.self) private var library
+    @Environment(Library.self) private var library: Library?
     @Environment(PlayerModel.self) private var player
     @State private var editor = PlaylistEditor()
 
     func body(content: Content) -> some View {
         @Bindable var editor = editor
         content
-            .environment(editor)
+            .environment(library == nil ? nil : editor)
             .alert(title, isPresented: asksName, presenting: editor.request) { request in
                 TextField("Playlist Name", text: $editor.name)
                 Button("Cancel", role: .cancel) {}
@@ -168,6 +169,7 @@ private struct PlaylistEditingHost: ViewModifier {
     }
 
     private func commit(_ request: PlaylistEditor.Request) {
+        guard let library else { return }
         let name = trimmedName
         let editor = editor
         Task {

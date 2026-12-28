@@ -44,6 +44,7 @@ struct MacPersonalizationWindow: View {
         }
     }
 
+    @Environment(AppModel.self) private var app
     @Environment(AppSettings.self) private var settings
     @SceneStorage("mac.personalization.page") private var page: Page = .player
     @State private var confirmsReset = false
@@ -75,6 +76,8 @@ struct MacPersonalizationWindow: View {
             }
             .id(page)
         }
+        // The player's preview shows covers, and Home's shelves pick from the library.
+        .environment(library)
         .frame(minWidth: 760, minHeight: 560)
         .confirmationDialog("Reset to Default", isPresented: $confirmsReset, titleVisibility: .visible) {
             Button("Reset to Default", role: .destructive) {
@@ -83,6 +86,10 @@ struct MacPersonalizationWindow: View {
         } message: {
             Text("The player, lyrics, accent colour, Home and the library's lists go back to how Orfea comes.")
         }
+    }
+
+    private var library: Library? {
+        if case .ready(let library) = app.phase { library } else { nil }
     }
 
     private func row(_ page: Page) -> some View {

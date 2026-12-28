@@ -59,8 +59,13 @@ public enum DownloadFiles {
 
     public static func existingArtworkFile(for path: String?) -> URL? {
         guard let path else { return nil }
-        let file = artworkFile(for: path)
-        return FileManager.default.fileExists(atPath: file.path()) ? file : nil
+        return existing(artworkFile(for: path))
+    }
+
+    /// The file, if it's there. `path()` alone is percent-encoded, and the folder has a
+    /// space in it ("Application Support"): nothing would ever be found.
+    static func existing(_ file: URL) -> URL? {
+        FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) ? file : nil
     }
 
     /// Where a finished download is moved before the manager files it away.

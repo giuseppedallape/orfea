@@ -187,8 +187,7 @@ public final class PlexDownloadManager {
 
     public func localURL(for track: PlexMetadata) -> URL? {
         guard let key = key(for: track), let name = completedByKey[key]?.fileName else { return nil }
-        let url = DownloadFiles.root.appending(path: name)
-        return FileManager.default.fileExists(atPath: url.path()) ? url : nil
+        return DownloadFiles.existing(DownloadFiles.root.appending(path: name))
     }
 
     /// Downloaded tracks grouped by album, sorted by artist then title.

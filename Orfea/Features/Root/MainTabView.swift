@@ -346,7 +346,8 @@ private struct FollowsBarGlass: ViewModifier {
 private struct PlayerChrome: ViewModifier {
     @Environment(PlayerModel.self) private var player
     @Environment(AppSettings.self) private var settings
-    @Environment(Library.self) private var library
+    /// None offline (`OfflineRootView`), where the downloads still play.
+    @Environment(Library.self) private var library: Library?
     @Environment(AppModel.self) private var app
     @Environment(PageRouter.self) private var router: PageRouter?
     @Environment(DownloadManager.self) private var downloads
@@ -410,7 +411,7 @@ private struct PlayerChrome: ViewModifier {
             showsNowPlaying = false
             #endif
             Task {
-                guard let item = try? await library.server.item(key) else { return }
+                guard let library, let item = try? await library.server.item(key) else { return }
                 router?.open(item.kind == .artist ? .artist(ArtistPage(artist: item, fallbackArtwork: nil)) : .item(item))
             }
         }

@@ -129,6 +129,13 @@ final class AppModel {
         // Once: the window and a widget's button may both ask at launch.
         guard case .launching = phase, !isStarting else { return }
         isStarting = true
+        #if DEBUG
+        // `-OfflineTest 1`: as if the server couldn't be reached.
+        if UserDefaults.standard.bool(forKey: "OfflineTest") {
+            failOrGoOffline(URLError(.notConnectedToInternet))
+            return
+        }
+        #endif
         if activeKind != .plex, account(for: activeKind) != nil {
             await switchTo(activeKind)
             return
