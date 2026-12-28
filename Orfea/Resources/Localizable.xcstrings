@@ -12290,88 +12290,6 @@
         }
       }
     },
-    "Plex is receiving too many requests. Wait a minute and try again." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex sta ricevendo troppe richieste. Attendi un minuto e riprova."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex está recibiendo demasiadas solicitudes. Espera un minuto e inténtalo de nuevo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex reçoit trop de requêtes. Patientez une minute et réessayez."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex erhält zu viele Anfragen. Warte eine Minute und versuche es erneut."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Plex está recebendo solicitações demais. Aguarde um minuto e tente de novo."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex ontvangt te veel verzoeken. Wacht een minuut en probeer het opnieuw."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plexへのリクエストが多すぎます。1分ほど待ってからもう一度お試しください。"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex 收到的请求过多。请等待一分钟后重试。"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex otrzymuje zbyt wiele żądań. Poczekaj minutę i spróbuj ponownie."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex получает слишком много запросов. Подождите минуту и повторите попытку."
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex가 너무 많은 요청을 받고 있습니다. 1분 후에 다시 시도하세요."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex får för många förfrågningar. Vänta en minut och försök igen."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plex çok fazla istek alıyor. Bir dakika bekleyip tekrar deneyin."
-          }
-        }
-      }
-    },
     "Position" : {
       "localizations" : {
         "it" : {
@@ -17046,6 +16964,88 @@
         }
       }
     },
+    "The server is receiving too many requests. Wait a minute and try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server sta ricevendo troppe richieste. Attendi un minuto e riprova."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El servidor está recibiendo demasiadas solicitudes. Espera un minuto e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur reçoit trop de requêtes. Patientez une minute et réessayez."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server erhält zu viele Anfragen. Warte eine Minute und versuche es erneut."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O servidor está recebendo solicitações demais. Aguarde um minuto e tente de novo."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De server ontvangt te veel verzoeken. Wacht een minuut en probeer het opnieuw."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバへのリクエストが多すぎます。1分ほど待ってからもう一度お試しください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器收到的请求过多。请等待一分钟后重试。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serwer otrzymuje zbyt wiele żądań. Poczekaj minutę i spróbuj ponownie."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер получает слишком много запросов. Подождите минуту и повторите попытку."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서버가 너무 많은 요청을 받고 있습니다. 1분 후에 다시 시도하세요."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servern får för många förfrågningar. Vänta en minut och försök igen."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucu çok fazla istek alıyor. Bir dakika bekleyip tekrar deneyin."
+          }
+        }
+      }
+    },
     "The server responded with an error (%lld)." : {
       "localizations" : {
         "it" : {
@@ -19178,84 +19178,84 @@
         }
       }
     },
-    "Your Plex session has expired. Please sign in again." : {
+    "Your session has expired. Please sign in again." : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sessione Plex è scaduta. Accedi di nuovo."
+            "value" : "La sessione è scaduta. Accedi di nuovo."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tu sesión de Plex ha caducado. Inicia sesión de nuevo."
+            "value" : "Tu sesión ha caducado. Inicia sesión de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre session Plex a expiré. Reconnectez-vous."
+            "value" : "Votre session a expiré. Reconnectez-vous."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Plex-Sitzung ist abgelaufen. Melde dich erneut an."
+            "value" : "Deine Sitzung ist abgelaufen. Melde dich erneut an."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sua sessão do Plex expirou. Entre de novo."
+            "value" : "Sua sessão expirou. Entre de novo."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je Plex-sessie is verlopen. Log opnieuw in."
+            "value" : "Je sessie is verlopen. Log opnieuw in."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plexのセッションの有効期限が切れました。もう一度サインインしてください。"
+            "value" : "セッションの有効期限が切れました。もう一度サインインしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你的 Plex 会话已过期。请重新登录。"
+            "value" : "你的会话已过期。请重新登录。"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Twoja sesja Plex wygasła. Zaloguj się ponownie."
+            "value" : "Twoja sesja wygasła. Zaloguj się ponownie."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сеанс Plex истёк. Войдите снова."
+            "value" : "Сеанс истёк. Войдите снова."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plex 세션이 만료되었습니다. 다시 로그인하세요."
+            "value" : "세션이 만료되었습니다. 다시 로그인하세요."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Din Plex-session har gått ut. Logga in igen."
+            "value" : "Din session har gått ut. Logga in igen."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plex oturumunuzun süresi doldu. Lütfen tekrar oturum açın."
+            "value" : "Oturumunuzun süresi doldu. Lütfen tekrar oturum açın."
           }
         }
       }

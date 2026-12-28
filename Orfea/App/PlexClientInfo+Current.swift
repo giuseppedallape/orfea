@@ -44,12 +44,12 @@ extension PlexError: @retroactive LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .invalidURL: String(localized: "The server address is not valid.")
-        case .unauthorized: String(localized: "Your Plex session has expired. Please sign in again.")
+        case .unauthorized: String(localized: "Your session has expired. Please sign in again.")
         case .http(let status): String(localized: "The server responded with an error (\(status)).")
         case .decoding: String(localized: "The server sent a response Orfea couldn't read.")
         case .noReachableConnection: String(localized: "Couldn't reach your Plex server. Check that it's online.")
         case .pinExpired: String(localized: "The sign-in request expired. Please try again.")
-        case .rateLimited: String(localized: "Plex is receiving too many requests. Wait a minute and try again.")
+        case .rateLimited: String(localized: "The server is receiving too many requests. Wait a minute and try again.")
         }
     }
 }
